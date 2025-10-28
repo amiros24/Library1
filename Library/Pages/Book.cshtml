@@ -1,0 +1,67 @@
+﻿@page "/Book/{id:int}"
+@model Library.Pages.BookModel
+@{
+    ViewData["Title"] = Model.Book?.Title ?? "Книга не найдена";
+}
+
+@if (Model.Book != null)
+{
+    <div class="book-detail">
+        <div class="book-header">
+            <div class="book-cover-large">
+                <img src="@Model.Book.CoverImage" alt="@Model.Book.Title" onerror="this.src='/images/placeholder.jpg'">
+            </div>
+            <div class="book-meta">
+                <h1>@Model.Book.Title</h1>
+                <h2>@Model.Book.Author</h2>
+
+                <div class="book-details">
+                    <div class="detail-item">
+                        <strong>Жанр:</strong> @Model.Book.Genre
+                    </div>
+                    <div class="detail-item">
+                        <strong>Год издания:</strong> @Model.Book.Year
+                    </div>
+                    <div class="detail-item">
+                        <strong>Страниц:</strong> @Model.Book.Pages
+                    </div>
+                    <div class="detail-item">
+                        <strong>Язык:</strong> @Model.Book.Language
+                    </div>
+                    <div class="detail-item">
+                        <strong>Статус:</strong>
+                        <span class="status @(Model.Book.IsAvailable ? "available" : "unavailable")">
+                            @(Model.Book.IsAvailable ? "Доступна" : "На руках")
+                        </span>
+                    </div>
+                </div>
+
+                @if (Model.Book.IsAvailable)
+                {
+                    <button class="borrow-btn">Взять книгу</button>
+                }
+                else
+                {
+                    <button class="reserve-btn">Забронировать</button>
+                }
+            </div>
+        </div>
+
+        <div class="book-description">
+            <h3>Описание</h3>
+            <p>@Model.Book.Description</p>
+        </div>
+
+        <div class="back-link">
+            <a href="/">← Вернуться к каталогу</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="not-found">
+        <h1>Книга не найдена</h1>
+        <p>Запрошенная книга не существует.</p>
+        <a href="/">Вернуться на главную</a>
+    </div>
+}

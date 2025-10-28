@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\images\atlant.jpeg" />
+    <None Include="wwwroot\images\master.jpg" />
+    <None Include="wwwroot\images\metro.jpg" />
+    <None Include="wwwroot\images\prestuplenie.jpg" />
+    <None Include="wwwroot\images\witcher.PNG" />
+  </ItemGroup>
+
+</Project>

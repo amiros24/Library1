@@ -1,0 +1,254 @@
+:root {
+    --primary: #335c67;
+    --secondary: #fff3b0;
+    --accent: #e09f3e;
+    --danger: #9e2a2b;
+    --dark: #540b0e;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--primary), var(--dark));
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.search-form {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+    .search-form input {
+        flex: 1;
+        padding: 15px 20px;
+        border: none;
+        border-radius: 25px 0 0 25px;
+        font-size: 1rem;
+    }
+
+    .search-form button {
+        padding: 15px 30px;
+        background: var(--accent);
+        color: var(--dark);
+        border: none;
+        border-radius: 0 25px 25px 0;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+        .search-form button:hover {
+            background: var(--secondary);
+        }
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.book-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+.book-cover img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: var(--secondary);
+}
+
+.book-info {
+    padding: 20px;
+}
+
+    .book-info h3 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+.author {
+    color: var(--dark);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.genre {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+    .status.available {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .status.unavailable {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+.details-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+    .details-btn:hover {
+        background: var(--dark);
+        color: white;
+        text-decoration: none;
+    }
+
+.book-detail {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.book-header {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.book-cover-large img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.book-meta h1 {
+    color: var(--primary);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.book-meta h2 {
+    color: var(--dark);
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.book-details {
+    margin-bottom: 30px;
+}
+
+.detail-item {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.borrow-btn, .reserve-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.borrow-btn {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+.reserve-btn {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.book-description {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+    .book-description h3 {
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .book-description p {
+        line-height: 1.8;
+        font-size: 1.1rem;
+    }
+
+.back-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+    .back-link a:hover {
+        text-decoration: underline;
+    }
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+        .search-form input,
+        .search-form button {
+            border-radius: 25px;
+            margin-bottom: 10px;
+        }
+
+    .book-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}

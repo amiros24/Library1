@@ -1,0 +1,53 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Добро пожаловать в библиотеку</h1>
+        <p>Откройте для себя удивительный мир литературы</p>
+
+        <form method="get" class="search-form">
+            <input type="text" name="search" placeholder="Поиск книг, авторов..." value="@Model.SearchQuery">
+            <button type="submit">Найти</button>
+        </form>
+    </div>
+</section>
+
+@if (!string.IsNullOrEmpty(Model.SearchQuery))
+{
+    <div class="search-results">
+        <h2>Результаты поиска: "@Model.SearchQuery"</h2>
+        <p>Найдено книг: @Model.Books.Count</p>
+    </div>
+}
+
+<section class="books-grid">
+    @foreach (var book in Model.Books)
+    {
+        <div class="book-card">
+            <div class="book-cover">
+                <img src="@book.CoverImage" alt="@book.Title" onerror="this.src='/images/placeholder.jpg'">
+            </div>
+            <div class="book-info">
+                <h3>@book.Title</h3>
+                <p class="author">@book.Author</p>
+                <p class="genre">@book.Genre • @book.Year</p>
+                <div class="status @(book.IsAvailable ? "available" : "unavailable")">
+                    @(book.IsAvailable ? "Доступна" : "На руках")
+                </div>
+                <a href="/Book/@book.Id" class="details-btn">Подробнее</a>
+            </div>
+        </div>
+    }
+</section>
+
+@if (!Model.Books.Any())
+{
+    <div class="no-results">
+        <h2>Книги не найдены</h2>
+        <p>Попробуйте изменить поисковый запрос</p>
+    </div>
+}
